@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Smart Learning</string>
+    <string name="dashboard_title">Smart Learning Dashboard</string>
+    <string name="search_hint">Search Courses</string>
+    <string name="categories">Categories</string>
+    <string name="cat_programming">Programming</string>
+    <string name="cat_ai_ml">AI / ML</string>
+    <string name="cat_design">Design</string>
+    <string name="popular_courses">Popular Courses</string>
+    <string name="course_android">Android Development</string>
+    <string name="progress_75">75% Completed</string>
+    <string name="featured_courses">Featured Courses</string>
+    <string name="course_ml">Machine Learning</string>
+    <string name="recommended_topics">Recommended Topics</string>
+    <string name="topic_java">Java for Beginners</string>
+    <string name="topic_python">Python Basics</string>
+    <string name="topic_ui_ux">UI/UX Design</string>
+</resources>
