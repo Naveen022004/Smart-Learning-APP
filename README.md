@@ -1,8 +1,7 @@
 ---
 
 # Smart Learning 🎓
-
-**Smart Learning** is an Android application designed as an interactive learning platform. Built using Java and XML-based Android Views, the app features a splash screen introduction, course category browsing, featured recommendations, and user progress tracking.
+Smart Learning is an Android application designed as an interactive learning platform. Built using Java and XML-based Android Views, the app features a splash screen introduction, course category browsing, featured recommendations, and user progress tracking.
 
 ---
 
