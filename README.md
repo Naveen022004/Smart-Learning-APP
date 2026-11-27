@@ -1,129 +1,86 @@
----
+# Smart Learning — Android Learning Dashboard
 
-# Smart Learning 🎓
-Smart Learning is an Android application designed as an interactive learning platform. Built using Java and XML-based Android Views, the app features a splash screen introduction, course category browsing, featured recommendations, and user progress tracking.
+Smart Learning is an Android application concept built with Java and native XML layouts. The project presents a learning dashboard with course categories, featured learning content, and a splash-to-home navigation flow.
 
----
+## Features
 
-## 🚀 Features
+- Splash screen with a timed transition to the main activity.
+- Learning dashboard for browsing course categories.
+- Example categories include Programming, AI/ML, and UI/UX.
+- Dashboard UI elements for featured content and learning progress.
 
-* **Splash Screen Launch**: Built-in 3-second animated transition delay before launching into the primary application interface.
+> Progress indicators and course content should be understood as interface features unless connected to a real course or progress backend.
 
+## Screenshots
 
-* **Interactive Dashboard**: Designed to present course categories, popular tracks, and featured learning materials.
+Add genuine emulator screenshots under `docs/screenshots/` when available. Suggested captures:
 
+- Splash screen
+- Main learning dashboard
+- Course category or featured course view
 
-* **Course Categories**: Support for topics such as Programming, AI/ML, and UI/UX Design.
+## Technology
 
+- Java
+- Android XML Views
+- AppCompat and ConstraintLayout
+- Material Design Components
+- Minimum SDK 24
+- Compile / Target SDK 33
+- Java 8 compatibility
+- Gradle 7.4.2 (as documented in the project configuration)
 
-* **Progress Tracking**: UI support for displaying student completion metrics (e.g., progress status).
-
-
-
----
-
-## 🛠️ Project Configuration & Tech Stack
-
-* **Language**: Java
-
-
-* **UI Framework**: Native Android XML Views with `AppCompat` & `ConstraintLayout`
-
-* **Minimum SDK**: 24 (Android 7.0)
-
-
-* **Target SDK**: 33 (Android 13)
-
-
-* **Compile SDK**: 33
-
-
-* **Java Version Compatibility**: Java 8 (`VERSION_1_8`)
-
-
-* **Build System**: Gradle 7.4.2
-
-
-* **Design System**: Material Design Components
-
-
-
----
-
-## 📂 Key File Architecture
+## Project Structure
 
 ```text
 app/src/main/
-├── AndroidManifest.xml                  # Manifest defining activities and launcher setup[cite: 8]
+├── AndroidManifest.xml
 ├── java/com/example/smartlearning/
-│   ├── SplashActivity.java               # Launcher activity handling splash delay logic[cite: 8, 13]
-│   └── MainActivity.java                 # Dashboard activity host[cite: 8, 12]
+│   ├── SplashActivity.java
+│   └── MainActivity.java
 └── res/
-    ├── values/
-    │   ├── colors.xml                   # Application color scheme definitions[cite: 11]
-    │   ├── strings.xml                  # App text strings, course titles, & topics[cite: 14]
-    │   └── themes.xml                   # Theme styling (NoActionBar Base Light Theme)[cite: 15]
-    └── layout/
-        ├── activity_splash.xml          # Layout for splash screen
-        └── activity_main.xml            # Dashboard interface layout
-
+    ├── layout/
+    │   ├── activity_splash.xml
+    │   └── activity_main.xml
+    └── values/
+        ├── colors.xml
+        ├── strings.xml
+        └── themes.xml
 ```
 
----
+## Requirements
 
-## 📋 Prerequisites
+- Android Studio (a recent version is recommended).
+- A compatible JDK configured in Android Studio.
+- Android SDK Platform 33 or a compatible installed SDK.
+- Android emulator or physical device running API 24 or later.
 
-* **Android Studio**: Android Studio Flamingo (or higher) recommended.
-* **JDK**: JDK 8 or JDK 11 environment.
-* **Android SDK**: SDK Platform 33 installed.
+## Run Locally
 
+1. Clone this repository:
 
+   ```bash
+   git clone https://github.com/Naveen022004/Smart-Learning-APP.git
+   cd Smart-Learning-APP
+   ```
 
----
+2. Open the project folder in Android Studio.
+3. Wait for Gradle sync and resolve any SDK prompts.
+4. Select the app configuration and run it on an emulator or connected Android device.
 
-## 🔧 Getting Started
+## Demo
 
-### 1. Clone the Repository
+- **Source code:** [Smart-Learning-APP on GitHub](https://github.com/Naveen022004/Smart-Learning-APP)
+- **Interactive demo:** Run the app in Android Studio on an emulator or Android device.
+- **Play Store / hosted demo:** No public listing is currently documented.
 
-```bash
-git clone https://github.com/your-username/Smart-Learning.git
-cd Smart-Learning
+## Possible Enhancements
 
-```
+- Connect course cards to real course detail screens.
+- Persist learner progress.
+- Add search, filtering, and bookmarks.
+- Improve accessibility and add UI tests.
 
-### 2. Open in Android Studio
+## Author
 
-1. Launch Android Studio.
-2. Select **Open** and navigate to the project directory.
-3. Allow Gradle to finish syncing project dependencies.
-
-
-
-### 3. Build & Run
-
-* Connect an Android device or launch an emulator with API level 24 or higher.
-
-
-* Press **Run** (`Shift + F10`) to launch the app. The app will launch `SplashActivity` first and automatically redirect to `MainActivity` after 3 seconds.
-
-
-
----
-
-## 🧪 Testing
-
-The project includes pre-configured testing setups:
-
-* **Unit Tests**: JUnit 4 (`4.13.2`)
-
-
-* **Instrumentation Tests**: AndroidX JUnit Test Runner & Espresso Core (`3.5.1`)
-
-
-
-To execute unit tests from the terminal:
-
-```bash
-./gradlew test
-
-```
+**Naveen Sindhu** · [GitHub](https://github.com/Naveen022004)
