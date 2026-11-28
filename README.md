@@ -1,86 +1,90 @@
-# Smart Learning — Android Learning Dashboard
+# Smart Learning Android App
 
-Smart Learning is an Android application concept built with Java and native XML layouts. The project presents a learning dashboard with course categories, featured learning content, and a splash-to-home navigation flow.
+A small Android learning-dashboard project built with **Java** and **XML-based Android Views**. The committed source snapshot contains a splash activity, a main activity, an Android manifest, basic theme/color/string resources, and Gradle configuration snippets.
 
-## Features
+> **Repository status:** this repository currently contains only a partial Android project. The layout XML files referenced by the activities, the standard Gradle project files, and the usual `app/src/main/` directory structure are not present in the committed tree. As a result, the repository is useful as a source-code snapshot, but it is **not currently a complete, directly buildable Android Studio project**.
 
-- Splash screen with a timed transition to the main activity.
-- Learning dashboard for browsing course categories.
-- Example categories include Programming, AI/ML, and UI/UX.
-- Dashboard UI elements for featured content and learning progress.
+## What is included
 
-> Progress indicators and course content should be understood as interface features unless connected to a real course or progress backend.
+- **Splash screen activity:** `SplashActivity` displays `activity_splash`, waits three seconds, then opens `MainActivity`.
+- **Main activity:** `MainActivity` loads the dashboard layout resource `activity_main`.
+- **Learning dashboard labels:** string resources define course categories and sample labels such as Programming, AI / ML, Design, Android Development, Machine Learning, Java, Python, and UI/UX.
+- **Theme resources:** an AppCompat light theme with a blue primary color and supporting palette.
 
-## Screenshots
+The repository does not currently include course data, a backend, user accounts, progress persistence, or working course-navigation logic. Text such as “75% Completed” is a sample UI string, not evidence of tracked learner progress.
 
-Add genuine emulator screenshots under `docs/screenshots/` when available. Suggested captures:
+## Technology stack
 
-- Splash screen
-- Main learning dashboard
-- Course category or featured course view
+| Component | Version / detail in committed configuration |
+|---|---|
+| Language | Java |
+| UI | Android XML Views |
+| Android Gradle Plugin | 7.4.2 |
+| Compile SDK | 33 |
+| Target SDK | 33 |
+| Minimum SDK | 24 |
+| Java compatibility | Java 8 |
+| AppCompat | 1.6.1 |
+| Material Components | 1.9.0 |
+| ConstraintLayout | 2.1.4 |
+| CardView | 1.0.0 |
+| Unit tests | JUnit 4.13.2 (dependency declared) |
+| Instrumentation tests | AndroidX Test / Espresso dependencies declared |
 
-## Technology
+## Repository structure
 
-- Java
-- Android XML Views
-- AppCompat and ConstraintLayout
-- Material Design Components
-- Minimum SDK 24
-- Compile / Target SDK 33
-- Java 8 compatibility
-- Gradle 7.4.2 (as documented in the project configuration)
-
-## Project Structure
+The files are currently stored at the repository root rather than in a standard Android module structure:
 
 ```text
-app/src/main/
+Smart-Learning-APP/
 ├── AndroidManifest.xml
-├── java/com/example/smartlearning/
-│   ├── SplashActivity.java
-│   └── MainActivity.java
-└── res/
-    ├── layout/
-    │   ├── activity_splash.xml
-    │   └── activity_main.xml
-    └── values/
-        ├── colors.xml
-        ├── strings.xml
-        └── themes.xml
+├── MainActivity.java
+├── SplashActivity.java
+├── Buildgradle(Mobile app)
+├── buildgrale(project smart learning app)
+├── Colors.xml
+├── strings.xml
+├── themes.xml
+└── README.md
 ```
 
-## Requirements
+The two Gradle snippets are not named as standard Gradle build files. The repository also does not currently contain `settings.gradle`, a Gradle wrapper, a conventional `app/build.gradle`, or the referenced `res/layout/activity_main.xml` and `res/layout/activity_splash.xml` files.
 
-- Android Studio (a recent version is recommended).
-- A compatible JDK configured in Android Studio.
-- Android SDK Platform 33 or a compatible installed SDK.
-- Android emulator or physical device running API 24 or later.
+## Running the project
 
-## Run Locally
+### Current limitation
 
-1. Clone this repository:
+A direct **Clone → Open → Run** workflow is not available from the committed files as they stand. In particular:
 
-   ```bash
-   git clone https://github.com/Naveen022004/Smart-Learning-APP.git
-   cd Smart-Learning-APP
-   ```
+1. Create or restore a standard Android Studio project/module structure.
+2. Move the manifest, Java classes, and resource XML files into the appropriate `app/src/main/` locations.
+3. Add the missing `activity_main.xml` and `activity_splash.xml` layouts (or update the activities to use layouts that exist).
+4. Rename and adapt the Gradle snippets to standard project/module Gradle files, and add the required `settings.gradle` and Gradle wrapper.
+5. Sync Gradle, install the configured Android SDK, and run on an API 24+ emulator or device.
 
-2. Open the project folder in Android Studio.
-3. Wait for Gradle sync and resolve any SDK prompts.
-4. Select the app configuration and run it on an emulator or connected Android device.
+### Source checkout
 
-## Demo
+```bash
+git clone https://github.com/Naveen022004/Smart-Learning-APP.git
+cd Smart-Learning-APP
+```
 
-- **Source code:** [Smart-Learning-APP on GitHub](https://github.com/Naveen022004/Smart-Learning-APP)
-- **Interactive demo:** Run the app in Android Studio on an emulator or Android device.
-- **Play Store / hosted demo:** No public listing is currently documented.
+After restoring the missing Android project files described above, open the project in Android Studio and run the app configuration.
 
-## Possible Enhancements
+## Screenshots and demo
 
-- Connect course cards to real course detail screens.
-- Persist learner progress.
-- Add search, filtering, and bookmarks.
-- Improve accessibility and add UI tests.
+- **Source code:** [GitHub repository](https://github.com/Naveen022004/Smart-Learning-APP)
+- **Screenshots:** No screenshot files are currently committed in this repository.
+- **Live / Play Store demo:** No public demo or Play Store listing is documented.
+
+## Potential next improvements
+
+- Commit the complete Android Studio project structure and Gradle wrapper.
+- Add the missing splash and dashboard layout XML files.
+- Implement functional course selection, course detail screens, and search.
+- Replace sample progress text with learner progress backed by stored data.
+- Add accessibility descriptions, UI tests, and genuine emulator screenshots.
 
 ## Author
 
-**Naveen Sindhu** · [GitHub](https://github.com/Naveen022004)
+**Naveen Sindhu** · [GitHub profile](https://github.com/Naveen022004)
