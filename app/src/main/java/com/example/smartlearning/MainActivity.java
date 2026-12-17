@@ -39,7 +39,7 @@ public class MainActivity extends AppCompatActivity {
         greeting.setText("Welcome, " + name);
         findViewById(R.id.signOutButton).setOnClickListener(v -> {
             preferences.edit().putBoolean("signed_in", false).apply();
-            Toast.makeText(this, "You have signed out", Toast.LENGTH_SHORT).show();
+            startActivity(new android.content.Intent(this, LoginActivity.class));
             finish();
         });
         searchInput.addTextChangedListener(new TextWatcher() {
@@ -56,8 +56,7 @@ public class MainActivity extends AppCompatActivity {
         String filter = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
         int visible = 0;
         for (Course course : courses) {
-            if (!(course.title.toLowerCase(Locale.ROOT).contains(filter) ||
-                    course.category.toLowerCase(Locale.ROOT).contains(filter))) continue;
+            if (!LearningUtils.matchesCourse(course.title, course.category, filter)) continue;
             visible++;
             View card = getLayoutInflater().inflate(R.layout.item_course, courseContainer, false);
             ((TextView) card.findViewById(R.id.courseTitle)).setText(course.title);
@@ -107,7 +106,7 @@ public class MainActivity extends AppCompatActivity {
         TextView progress = findViewById(R.id.progressText);
         progress.setText(completed + " of " + courses.size() + " courses completed");
         TextView percentage = findViewById(R.id.progressPercent);
-        percentage.setText((completed * 100 / courses.size()) + "%");
+        percentage.setText(LearningUtils.progressPercent(completed, courses.size()) + "%");
     }
 
     private static class Course {
