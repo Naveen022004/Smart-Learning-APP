@@ -1,90 +1,89 @@
 # Smart Learning Android App
 
-A small Android learning-dashboard project built with **Java** and **XML-based Android Views**. The committed source snapshot contains a splash activity, a main activity, an Android manifest, basic theme/color/string resources, and Gradle configuration snippets.
+A starter Android learning application built with **Java, XML layouts, AndroidX and Material Components**. It includes a local demo sign-in, searchable sample course catalogue, saved courses and locally persisted course-completion progress.
 
-> **Repository status:** this repository currently contains only a partial Android project. The layout XML files referenced by the activities, the standard Gradle project files, and the usual `app/src/main/` directory structure are not present in the committed tree. As a result, the repository is useful as a source-code snapshot, but it is **not currently a complete, directly buildable Android Studio project**.
+> **Project status:** This is an actively developed starter app. The sign-in is a local demonstration only (not secure server authentication). Course content is sample content; there is no remote course backend, video hosting, cloud sync or AI assistant integration yet.
 
-## What is included
+## Features currently implemented
 
-- **Splash screen activity:** `SplashActivity` displays `activity_splash`, waits three seconds, then opens `MainActivity`.
-- **Main activity:** `MainActivity` loads the dashboard layout resource `activity_main`.
-- **Learning dashboard labels:** string resources define course categories and sample labels such as Programming, AI / ML, Design, Android Development, Machine Learning, Java, Python, and UI/UX.
-- **Theme resources:** an AppCompat light theme with a blue primary color and supporting palette.
+- Splash routing based on a locally stored demo session.
+- Demo sign-in with name and email validation.
+- Search courses by title or category.
+- Open a course information dialog.
+- Save and unsave courses using local preferences.
+- Mark a course complete and persist progress locally.
+- Sign out and return to the sign-in screen.
 
-The repository does not currently include course data, a backend, user accounts, progress persistence, or working course-navigation logic. Text such as “75% Completed” is a sample UI string, not evidence of tracked learner progress.
+## Technology
 
-## Technology stack
+- Java 17
+- Android XML Views
+- Android Gradle Plugin 8.7.3
+- Gradle 8.9
+- compileSdk 35 / targetSdk 35 / minSdk 23
+- AndroidX AppCompat, RecyclerView and Material Components
+- SharedPreferences for lightweight local demo state
+- JUnit 4 for unit tests
+- GitHub Actions for build, test and lint automation
 
-| Component | Version / detail in committed configuration |
-|---|---|
-| Language | Java |
-| UI | Android XML Views |
-| Android Gradle Plugin | 7.4.2 |
-| Compile SDK | 33 |
-| Target SDK | 33 |
-| Minimum SDK | 24 |
-| Java compatibility | Java 8 |
-| AppCompat | 1.6.1 |
-| Material Components | 1.9.0 |
-| ConstraintLayout | 2.1.4 |
-| CardView | 1.0.0 |
-| Unit tests | JUnit 4.13.2 (dependency declared) |
-| Instrumentation tests | AndroidX Test / Espresso dependencies declared |
-
-## Repository structure
-
-The files are currently stored at the repository root rather than in a standard Android module structure:
+## Project structure
 
 ```text
 Smart-Learning-APP/
-├── AndroidManifest.xml
-├── MainActivity.java
-├── SplashActivity.java
-├── Buildgradle(Mobile app)
-├── buildgrale(project smart learning app)
-├── Colors.xml
-├── strings.xml
-├── themes.xml
-└── README.md
+├── .github/workflows/android-ci.yml
+├── app/
+│   ├── build.gradle
+│   ├── proguard-rules.pro
+│   └── src/
+│       ├── main/
+│       │   ├── AndroidManifest.xml
+│       │   ├── java/com/example/smartlearning/
+│       │   └── res/
+│       │       ├── layout/
+│       │       └── values/
+│       └── test/java/com/example/smartlearning/
+├── build.gradle
+├── gradle.properties
+└── settings.gradle
 ```
 
-The two Gradle snippets are not named as standard Gradle build files. The repository also does not currently contain `settings.gradle`, a Gradle wrapper, a conventional `app/build.gradle`, or the referenced `res/layout/activity_main.xml` and `res/layout/activity_splash.xml` files.
+## Open in Android Studio
 
-## Running the project
+1. Clone this repository.
+2. Open the repository root (the folder containing `settings.gradle`) in Android Studio.
+3. Use JDK 17 when prompted.
+4. Allow Gradle to sync and install Android SDK Platform 35 if Android Studio requests it.
+5. Select an API 23+ emulator or connected Android device.
+6. Run the `app` configuration.
 
-### Current limitation
+The repository uses the Gradle distribution configured in GitHub Actions. If Android Studio asks to generate or configure a Gradle wrapper, use Gradle 8.9.
 
-A direct **Clone → Open → Run** workflow is not available from the committed files as they stand. In particular:
+## Build from a terminal
 
-1. Create or restore a standard Android Studio project/module structure.
-2. Move the manifest, Java classes, and resource XML files into the appropriate `app/src/main/` locations.
-3. Add the missing `activity_main.xml` and `activity_splash.xml` layouts (or update the activities to use layouts that exist).
-4. Rename and adapt the Gradle snippets to standard project/module Gradle files, and add the required `settings.gradle` and Gradle wrapper.
-5. Sync Gradle, install the configured Android SDK, and run on an API 24+ emulator or device.
-
-### Source checkout
+With Gradle 8.9 installed and Android SDK configured:
 
 ```bash
-git clone https://github.com/Naveen022004/Smart-Learning-APP.git
-cd Smart-Learning-APP
+gradle assembleDebug
+gradle testDebugUnitTest
+gradle lintDebug
+gradle bundleRelease
 ```
 
-After restoring the missing Android project files described above, open the project in Android Studio and run the app configuration.
+The debug APK is generated under `app/build/outputs/apk/debug/`. The release AAB is generated under `app/build/outputs/bundle/release/`. A release signing configuration is not included; configure signing securely before publishing to Google Play.
 
-## Screenshots and demo
+## CI
 
-- **Source code:** [GitHub repository](https://github.com/Naveen022004/Smart-Learning-APP)
-- **Screenshots:** No screenshot files are currently committed in this repository.
-- **Live / Play Store demo:** No public demo or Play Store listing is documented.
+GitHub Actions runs on pushes to the rebuild branch and pull requests to `main`. It builds the debug APK, runs unit tests and lint, builds the release bundle, and uploads generated APK/AAB artifacts when successful.
 
-## Potential next improvements
+## Important limitations and next steps
 
-- Commit the complete Android Studio project structure and Gradle wrapper.
-- Add the missing splash and dashboard layout XML files.
-- Implement functional course selection, course detail screens, and search.
-- Replace sample progress text with learner progress backed by stored data.
-- Add accessibility descriptions, UI tests, and genuine emulator screenshots.
+- Replace demo sign-in with Firebase Authentication or a secure backend before handling real accounts.
+- Move course catalogue and lesson content into a repository/data layer backed by Room and/or an API.
+- Add actual lesson screens, video playback, quizzes and assessment history.
+- Add robust UI/instrumentation tests and verify behavior on multiple screen sizes.
+- Add an AI assistant only after choosing a provider and storing API credentials securely on a backend. Never commit API keys.
+- Add real screenshots and a demo video after testing on a device.
 
-## Author
+## License
 
-**Naveen Sindhu** · [GitHub profile](https://github.com/Naveen022004)
+No license has been selected yet. Add a license file before accepting external contributions.
