@@ -33,8 +33,12 @@ jobs:
         run: gradle --no-daemon testDebugUnitTest
       - name: Run lint
         run: gradle --no-daemon lintDebug
-      - name: Upload debug APK
+      - name: Build release bundle
+        run: gradle --no-daemon bundleRelease
+      - name: Upload Android builds
         uses: actions/upload-artifact@v4
         with:
-          name: smart-learning-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: smart-learning-builds
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/bundle/release/*.aab
