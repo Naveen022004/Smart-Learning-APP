@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/surface" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="SMART LEARNING" android:textColor="@color/primary"
+                    android:textStyle="bold" android:textSize="12sp" />
+                <TextView android:id="@+id/greetingText" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Welcome, Learner"
+                    android:textColor="@color/ink" android:textSize="24sp" android:textStyle="bold"
+                    android:layout_marginTop="5dp" />
+            </LinearLayout>
+            <Button android:id="@+id/signOutButton" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="Sign out"
+                android:textAllCaps="false" />
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Small steps. Big progress." android:textColor="@color/muted"
+            android:textSize="14sp" android:layout_marginTop="5dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@color/white"
+            android:padding="18dp" android:layout_marginTop="22dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="YOUR LEARNING PROGRESS" android:textColor="@color/muted"
+                android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/progressPercent" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="0%" android:textColor="@color/primary"
+                android:textSize="28sp" android:textStyle="bold" android:layout_marginTop="6dp" />
+            <TextView android:id="@+id/progressText" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="0 of 5 courses completed"
+                android:textColor="@color/muted" android:textSize="13sp" />
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Explore courses" android:textColor="@color/ink"
+            android:textSize="20sp" android:textStyle="bold" android:layout_marginTop="26dp" />
+        <EditText android:id="@+id/searchInput" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/search_hint"
+            android:singleLine="true" android:inputType="text"
+            android:padding="14dp" android:layout_marginTop="12dp" />
+        <TextView android:id="@+id/emptyText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="No courses match your search."
+            android:textColor="@color/muted" android:gravity="center"
+            android:padding="24dp" android:visibility="gone" />
+        <LinearLayout android:id="@+id/courseContainer" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+</ScrollView>
